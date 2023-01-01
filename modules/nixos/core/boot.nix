@@ -9,6 +9,7 @@
   # Use systemd-boot and allow NixOS to update UEFI boot entries
   boot.loader.systemd-boot.enable = true;
   boot.loader.efi.canTouchEfiVariables = true;
+  boot.loader.systemd-boot.configurationLimit = 3;
 
   # --- Early Kernel Modules ---
   # Load AMD GPU driver early in initrd for native resolution during boot

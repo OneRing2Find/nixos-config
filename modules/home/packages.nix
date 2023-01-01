@@ -12,6 +12,7 @@
     mako                    # Lightweight Wayland notification daemon
     libnotify               # Desktop notification utility (notify-send)
     wl-clipboard            # Wayland clipboard utilities (wl-copy, wl-paste)
+    cliphist
     waypaper                # GUI wallpaper setter for Wayland
     mpvpaper                # Animated video wallpaper utility powered by mpv
     keepassxc               # Cross-platform password manager
@@ -26,6 +27,8 @@
     libsecret               # Library for storing and retrieving passwords/keyrings
     file-roller             # Graphical archive manager
     ffmpegthumbnailer       # Lightweight video thumbnailer for file managers
+    webp-pixbuf-loader
+    feh
     qbittorrent             # Feature-rich BitTorrent client
 
     # ==========================================================

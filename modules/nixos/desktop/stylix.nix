@@ -10,11 +10,8 @@ let
     gruvbox     = "${pkgs.base16-schemes}/share/themes/gruvbox-dark-hard.yaml";
     gruvboxl    = "${pkgs.base16-schemes}/share/themes/gruvbox-light-medium.yaml";
     kanagawa    = "${pkgs.base16-schemes}/share/themes/kanagawa-dragon.yaml";
-    oxocarbon   = "${pkgs.base16-schemes}/share/themes/oxocarbon-dark.yaml";
     bathory     = "${pkgs.base16-schemes}/share/themes/black-metal-bathory.yaml";
     everforest  = "${pkgs.base16-schemes}/share/themes/everforest-dark-hard.yaml";
-    zenburn     = "${pkgs.base16-schemes}/share/themes/zenburn.yaml";
-    irblack     = "${pkgs.base16-schemes}/share/themes/irblack.yaml";
   };
 in
 {
@@ -81,11 +78,8 @@ in
   # Pre-built system profiles for instant theme switching without rebuilding
   specialisation = {
     kanagawa.configuration.stylix.base16Scheme   = pkgs.lib.mkForce themes.kanagawa;
-    oxocarbon.configuration.stylix.base16Scheme  = pkgs.lib.mkForce themes.oxocarbon;
     bathory.configuration.stylix.base16Scheme    = pkgs.lib.mkForce themes.bathory;
     everforest.configuration.stylix.base16Scheme = pkgs.lib.mkForce themes.everforest;
-    zenburn.configuration.stylix.base16Scheme    = pkgs.lib.mkForce themes.zenburn;
-    irblack.configuration.stylix.base16Scheme    = pkgs.lib.mkForce themes.irblack;
 
     # Light themes also override polarity to "light"
     gruvboxl.configuration.stylix = {
