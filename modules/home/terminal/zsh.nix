@@ -57,7 +57,8 @@
       vi     = "nvim";
       vim    = "nvim";
       snvim  = "sudoedit";
-      update = "sudo nixos-rebuild switch --flake /etc/nixos/#nixos";
+#     update = "sudo nixos-rebuild switch --flake /etc/nixos/#nixos";
+      update = "sudo nixos-rebuild switch --flake ~/.config/nixos";
       clean  = "nix-collect-garbage -d && sudo nix-collect-garbage -d && sudo nix-store --optimise";
       clear  = "printf '\\033[2J\\033[3J\\033[H'";
       
