@@ -13,4 +13,7 @@
   # --- Compatibility Utilities ---
   services.envfs.enable = true;
   programs.nix-ld.enable = true;
+
+  # --- Disable sppechd accessebility ---
+  services.speechd.enable = false;
 }

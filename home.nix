@@ -9,6 +9,7 @@
      ./modules/home/apps/nixvim/nixvim.nix
      ./modules/home/terminal/zsh.nix
      ./modules/home/apps/kitty.nix
+     ./modules/home/apps/firefox.nix
      ./modules/home/terminal/tmux.nix
      ./modules/home/packages.nix
      ./modules/home/desktop/theme.nix

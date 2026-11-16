@@ -7,15 +7,17 @@
 {
   programs.git = {
     enable = true;
-    userName = "OneRing2Find";
-    userEmail = "onering2find@proton.me";
 
-  extraConfig = {
-    init.defaultBranch = "main";
-    pull.rebase = true;
-    push.autoSetupRemote = true;
+    settings = {
+      user = {
+        name = "OneRing2Find";
+        email = "onering2find@proton.me"; # Confira se não faltou o @ aqui
+      };
+      init.defaultBranch = "main";
+      pull.rebase = true;
+      push.autoSetupRemote = true;
+    };
   };
-};
 
   programs.gh = {
     enable = true;

@@ -1,93 +1,92 @@
 { pkgs, ... }: {
-
   home.packages = with pkgs; [
+    # ==========================================================
+    # CORE: Wayland / Hyprland Environment & Desktop Utilities
+    # ==========================================================
+    kitty                   # Fast, feature-rich GPU-accelerated terminal emulator
+    ironbar                 # Customizable, modern Wayland status bar
+    anyrun                  # Wayland-native application launcher and runner
+    mako                    # Lightweight Wayland notification daemon
+    libnotify               # Desktop notification utility (notify-send)
+    wl-clipboard            # Wayland clipboard utilities (wl-copy, wl-paste)
+    waypaper                # GUI wallpaper setter for Wayland
+    mpvpaper                # Animated video wallpaper utility powered by mpv
+    keepassxc               # Cross-platform password manager
 
     # ==========================================================
-    # CORE: Base do ambiente Wayland / Hyprland
+    # FILE MANAGER & STORAGE: File Management & Cloud Sync
     # ==========================================================
-    kitty            # Emulador de terminal rápido e estável
-    ironbar
-    anyrun
-    libnotify            # Utilitário para notificações (notify-send)
-    wl-clipboard         # Utilitários de clipboard (wl-copy, wl-paste)
-
-    mpvpaper
-    waypaper
-
-    keepassxc
-
-    # ==========================================================
-    # FILE MANAGER & STORAGE: Gestão de arquivos e automount
-    # ==========================================================
-    nemo                 # Gerenciador de arquivos (estilo Cinnamon, intuitivo)
-    nemo-fileroller      # Integração com compactadores de arquivos para o Nemo
-    gvfs                 # Backend necessário para o Nemo gerenciar lixeira e montagem
-    dconf                # Sistema de armazenamento de configurações (essencial para o Nemo)
-    file-roller          # Compactador/Descompactador gráfico de arquivos
-    ffmpegthumbnailer    # Gerador de miniaturas de vídeo para o Nemo
-    glib
-    libsecret
-
-    qbittorrent
-    
-    # ==========================================================
-    # CLI TOOLS: Utilitários modernos em linha de comando (Foco em Rust)
-    # ==========================================================
-    # bat                  # Clone do 'cat' com syntax highlighting
-    eza                  # Substituto moderno e colorido para o 'ls'
-    zoxide               # Navegação inteligente de diretórios (cd aprimorado)
-    ripgrep              # Busca de texto extremamente rápida (grep moderno)
-    fd                   # Busca de arquivos simples e rápida (find moderno)
-    bottom               # Monitor de sistema gráfico para terminal (htop moderno)
-    p7zip                # Ferramenta de compressão 7z
-    zip                  # Compactador zip tradicional
-    unrar                # Extração de arquivos RAR
-    ouch                 # Compressão e descompressão simplificada
-    pigz
-    tree-sitter
-    dust                 # Analisador de uso de disco (du aprimorado)
-    nmap                 # Scanner de rede e segurança
-    doggo                # Cliente DNS moderno (dig moderno)
-    fastfetch
-
-    easyeffects
+    nemo                    # Cinnamon's intuitive file manager
+    nemo-fileroller         # Archive manager integration for Nemo
+    gvfs                    # Virtual filesystem backend (trash, automount, network)
+    dconf                   # Configuration storage system (required for Nemo settings)
+    glib                    # Core application building blocks (GSettings/GIO backend)
+    libsecret               # Library for storing and retrieving passwords/keyrings
+    file-roller             # Graphical archive manager
+    ffmpegthumbnailer       # Lightweight video thumbnailer for file managers
+    rclone                  # Cloud storage sync and management CLI
+    qbittorrent             # Feature-rich BitTorrent client
 
     # ==========================================================
-    # MEDIA & WEB: Navegação e multimídia
+    # CLI TOOLS: Modern Command-Line Utilities & System Tools
     # ==========================================================
-    mpv                  # Player de vídeo minimalista e potente
-    mpvpaper             # Papéis de parede animados via mpv
-    yt-dlp               # Download de vídeos do YouTube e outros sites
-    pavucontrol          # Controle de áudio (GUI para PipeWire/PulseAudio)
-    cmus
-    swappy               # Edição rápida de prints/screenshots
-    nh                   # Wrapper amigável para comandos Nix
-    cava
-    firefox-esr          # Navegador Firefox (Versão estável de longo suporte)
-    rclone
-
-    mesa          # Drivers OpenGL e Vulkan (RADV) nativos
-    libva-vdpau-driver
-    libvdpau-va-gl        # Backend VDPAU para VA-API
-    mesa-demos
-    vulkan-tools
-
-    orca-slicer
+    # bat                   # 'cat' clone with syntax highlighting and Git integration
+    eza                     # Modern, colorful replacement for 'ls'
+    zoxide                  # Smarter 'cd' command with directory jumping
+    ripgrep                 # Extremely fast line-oriented search tool (modern 'grep')
+    fd                      # Simple, fast, and user-friendly alternative to 'find'
+    bottom                  # Graphical process/system monitor for the terminal (modern 'htop')
+    dust                    # Intuitive disk usage analyzer (modern 'du')
+    fastfetch               # Fast, customizable system information tool
+    nh                      # Yet another Nix CLI helper (friendly wrapper for Nix commands)
+    tree-sitter             # Incremental parsing system for programming tools
+    nmap                    # Network discovery and security auditing scanner
+    doggo                   # Modern command-line DNS client (modern 'dig')
 
     # ==========================================================
-    # HARDWARE & WAYLAND UTILS: Captura de tela e notificações
+    # ARCHIVE & COMPRESSION: CLI Compression Utilities
     # ==========================================================
-    grim                 # Captura de imagens no Wayland
-    slurp                # Seleção de região da tela
-    sound-theme-freedesktop # Sons de sistema (para o barulho de obturador da câmera)
-    mako                 # Daemon de notificações leve para Wayland
+    p7zip                   # 7-Zip file archiver
+    zip                     # Traditional ZIP archive creator
+    unrar                   # RAR archive extractor
+    ouch                    # Painless compression and decompression utility
+    pigz                    # Parallel implementation of gzip for multi-core compression
 
     # ==========================================================
-    # LOOK & FEEL: Fontes e Ícones
+    # MEDIA & AUDIO: Playback, Download & Audio Effects
     # ==========================================================
-    jetbrains-mono       # Fonte para código
-    nerd-fonts.jetbrains-mono # Fonte com ícones integrados
-    papirus-icon-theme   # Pacote de ícones moderno e completo
-    adwaita-icon-theme   # Ícones padrão (fallback de sistema)
+    mpv                     # Minimalist, powerful media player
+    yt-dlp                  # Feature-rich command-line audio/video downloader
+    cmus                    # Small, fast, and powerful console music player
+    pavucontrol             # PulseAudio/PipeWire graphical volume control
+    easyeffects             # Audio effects and equalizer suite for PipeWire
+    cava                    # Cross-platform console-based audio visualizer
+
+    # ==========================================================
+    # SCREENSHOTS & GRAPHICS: Screen Capture, Drivers & 3D
+    # ==========================================================
+    grim                    # Wayland screenshot utility
+    slurp                   # Interactive region selector for Wayland
+    swappy                  # Wayland-native screenshot editing tool
+    mesa                    # Open-source OpenGL and Vulkan (RADV) graphics drivers
+    mesa-demos              # Collection of OpenGL/Mesa diagnostic tools (e.g., glxinfo)
+    vulkan-tools            # Vulkan utilities and diagnostic tools (e.g., vulkaninfo)
+    libva-vdpau-driver      # VDPAU backend for VA-API hardware video acceleration
+    libvdpau-va-gl          # VDPAU driver with OpenGL/VA-API backend
+    orca-slicer             # 3D printing slicer for FDM printers
+
+    # ==========================================================
+    # WEB & APPS: Browsers & Productivity
+    # ==========================================================
+    # firefox-esr             # Mozilla Firefox (Extended Support Release)
+
+    # ==========================================================
+    # LOOK & FEEL: Fonts, Icons & System Sounds
+    # ==========================================================
+    jetbrains-mono          # Monospace typeface designed for developers
+    nerd-fonts.jetbrains-mono # JetBrains Mono patched with developer icons/glyphs
+    papirus-icon-theme      # Modern, comprehensive SVG icon theme
+    adwaita-icon-theme      # Standard GNOME fallback icon theme
+    sound-theme-freedesktop # Standard freedesktop system sounds (e.g., camera shutter)
   ];
 }
