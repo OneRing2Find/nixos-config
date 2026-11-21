@@ -11,11 +11,12 @@
     ./modules/nixos/core/nix-settings.nix
     ./modules/nixos/core/services.nix
     ./modules/nixos/desktop/hyprland.nix
+    ./modules/nixos/desktop/stylix.nix
   ];
 
   system.stateVersion = "26.05";
 
-  # Usuários
+  # --- Users ---
   programs.zsh.enable = true;
   users.users.archring = {
     isNormalUser = true;
@@ -23,7 +24,7 @@
     shell = pkgs.zsh;
   };
 
-  # Pacotes globais do sistema (minimalistas, o resto vai pro Home Manager)
+  # --- global packages ---
   environment.systemPackages = with pkgs; [
     kitty
     neovim

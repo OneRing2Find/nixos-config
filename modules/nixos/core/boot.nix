@@ -6,10 +6,15 @@
 
 {
   # --- Bootloader Settings ---
+  # Use systemd-boot and allow NixOS to update UEFI boot entries
   boot.loader.systemd-boot.enable = true;
   boot.loader.efi.canTouchEfiVariables = true;
-  
+
   # --- Early Kernel Modules ---
-  # Loads the video driver early in the boot process
-  boot.initrd.kernelModules = [ "amdgpu" ]; 
+  # Load AMD GPU driver early in initrd for native resolution during boot
+  boot.initrd.kernelModules = [ "amdgpu" ];
+
+  # --- Kernel Version ---
+  # Uncomment to pin a specific LTS kernel instead of the default latest stable
+  # boot.kernelPackages = pkgs.linuxPackages_6_12;
 }

@@ -1,26 +1,28 @@
 # ============================================================================
-# MODULE: Hardware Audio (Pipewire)
+# MODULE: Hardware Audio (PipeWire)
 # DESCRIPTION: Low-latency audio server replacing PulseAudio and JACK.
 # ============================================================================
 { config, pkgs, ... }:
 
 {
   # --- Realtime Privileges ---
-  # Essential for Pipewire to acquire realtime priority for audio processing
+  # Allow PipeWire to acquire realtime priority for low-latency audio processing
   security.rtkit.enable = true;
 
-  # --- Pipewire Server ---
+  # --- PipeWire Server ---
   services.pipewire = {
     enable = true;
-    
-    # ALSA support
+
+    # ALSA support (including 32-bit apps/games)
     alsa.enable = true;
     alsa.support32Bit = true;
-    
-    # Emulation layers for older applications
+
+    # Compatibility layers for PulseAudio and JACK applications
     pulse.enable = true;
     jack.enable = true;
 
+    # --- Power Management ---
+    # Prevent WirePlumber from suspending audio outputs on idle (avoids audio pop/delay)
     wireplumber.extraConfig."10-disable-powermanagement" = {
       "monitor.alsa.rules" = [
         {
@@ -32,17 +34,6 @@
           };
         }
       ];
-    };
-  };
-
-     # --- EasyEffects Startup ---
-  systemd.user.services.easyeffects = {
-    description = "EasyEffects Daemon";
-    wantedBy = [ "graphical-session.target" ];
-    partOf = [ "graphical-session.target" ];
-    serviceConfig = {
-      ExecStart = "${pkgs.easyeffects}/bin/easyeffects --gapplication-service";
-      Restart = "on-failure";
     };
   };
 }

@@ -8,10 +8,15 @@
     # --- Policies & Telemetry ---
     policies = {
       DisableTelemetry = true;
-      DisableFirefoxStudies = true;
+      DisableFirefoxStudies = true; # Desativa os estudos e melhorias enviadas remotamente
       DisablePocket = true;
-      DisableFirefoxAccounts = false; # Set to true if you do not use Firefox Sync
+      DisableFirefoxAccounts = false;
       DontCheckDefaultBrowser = true;
+
+      # --- Desativar DNS over HTTPS (DoH) ---
+      DNSOverHTTPS = {
+        Enabled = false;
+      };
 
       # --- Extensions ---
       ExtensionSettings = {
@@ -22,25 +27,51 @@
       };
     };
 
-    # --- Preferences ---
-    preferences = {
-      # --- Disable Speech Synthesis / Accessibility Daemons ---
-      "media.webspeech.synth.enabled" = false;
-      "narrate.enabled" = false;
+    # --- Profile & Preferences (Home Manager syntax) ---
+    profiles.default = {
+      id = 0;
+      name = "default";
+      isDefault = true;
 
-      # --- Clean Homepage & New Tab ---
-      "browser.newtabpage.activity-stream.feeds.section.topstories" = false;
-      "browser.newtabpage.activity-stream.showSponsored" = false;
-      "browser.newtabpage.activity-stream.showSponsoredTopSites" = false;
+      # Autoriza o Stylix a injetar a extensão de tema no perfil
+      extensions.force = true;
 
-      # --- Privacy & Tracking Protection ---
-      "privacy.trackingprotection.enabled" = true;
-      "dom.security.https_only_mode" = true;
-      "datareporting.healthreport.uploadEnabled" = false;
+      settings = {
+        # --- Habilita temas CSS e SVG do Stylix ---
+        "toolkit.legacyUserProfileCustomizations.stylesheets" = true;
+        "svg.context-properties.content.enabled" = true;
 
-      # --- Performance & Hardware Acceleration ---
-      "gfx.webrender.all" = true;
-      "media.ffmpeg.vaapi.enabled" = true;
+        # --- Disable Speech Synthesis / Accessibility Daemons ---
+        "media.webspeech.synth.enabled" = false;
+        "narrate.enabled" = false;
+
+        # --- accessibility disable ---
+        "accessibility.force_disabled" = 1;
+
+        # --- Clean Homepage & New Tab ---
+        "browser.newtabpage.activity-stream.feeds.section.topstories" = false;
+        "browser.newtabpage.activity-stream.showSponsored" = false;
+        "browser.newtabpage.activity-stream.showSponsoredTopSites" = false;
+
+        # --- Privacy & Tracking Protection ---
+        "privacy.trackingprotection.enabled" = true;
+        "dom.security.https_only_mode" = true;
+        "datareporting.healthreport.uploadEnabled" = false;
+
+        # --- Desativar Recomendações, Sugestões de Recursos e Relay ---
+        "browser.newtabpage.activity-stream.asrouter.userprefs.cfr.features" = false;
+        "browser.newtabpage.activity-stream.asrouter.userprefs.cfr.addons" = false;
+        "extensions.relay.enabled" = false;
+
+        # --- Performance & Hardware Acceleration ---
+        "gfx.webrender.all" = true;
+        "media.ffmpeg.vaapi.enabled" = true;
+      };
     };
+  };
+
+  stylix.targets.firefox = {
+    profileNames = [ "default" ];
+    colorTheme.enable = true;
   };
 }

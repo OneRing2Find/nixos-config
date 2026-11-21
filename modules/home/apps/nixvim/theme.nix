@@ -1,6 +1,6 @@
 # ============================================================================
 # MODULE: NixVim - Theme & UI
-# DESCRIPTION: Catppuccin colorscheme and Neovim visual settings.
+# DESCRIPTION: Catppuccin colorscheme, statusline, icons, and visual settings.
 # ============================================================================
 { ... }: {
   programs.nixvim = {
@@ -22,6 +22,12 @@
           which_key = true;
         };
       };
+    };
+
+    # --- UI Plugins ---
+    plugins = {
+      lualine.enable = true;
+      web-devicons.enable = true;
     };
 
     # --- UI Customization ---

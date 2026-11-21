@@ -12,7 +12,7 @@
       # --- Logo ---
       logo = {
         type = "kitty";
-        source = "${config.home.homeDirectory}/Downloads/fastfetch.png";
+        source = "${config.home.homeDirectory}/Pictures/fastfetch/fastfetch.png";
         width = 28; 
         height = 12;
         padding = {

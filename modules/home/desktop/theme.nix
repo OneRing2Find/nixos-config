@@ -6,35 +6,32 @@
 
 {
   # --- Dconf Settings (Global Dark Mode) ---
-  # Applies to GTK3/GTK4 apps and Flatpaks
-  dconf.settings = {
-    "org/gnome/desktop/interface" = {
-      color-scheme = "prefer-dark";
-    };
-  };
+  # O Stylix já aplica isso, mas manter não dá conflito
+  # dconf.settings = {
+    # "org/gnome/desktop/interface" = {
+      # color-scheme = "prefer-dark";
+    # };
+  # };
 
   # --- GTK Configuration ---
   gtk = {
     enable = true;
-    theme = {
-      name = "Adwaita-dark"; # Default GNOME dark theme
-      package = pkgs.gnome-themes-extra;
-    };
-    cursorTheme = {
-      name = "Adwaita";
-      package = pkgs.adwaita-icon-theme;
-    };
+    # O Stylix vai controlar o theme e o cursorTheme automaticamente:
+    # theme = { ... };
+    # cursorTheme = { ... };
+
+    # Ícones o Stylix NÃO gerencia, então você pode manter (ou trocar pelo Papirus-Dark):
     iconTheme = {
-      name = "Adwaita";
-      package = pkgs.adwaita-icon-theme;
+      name = "Papirus-Dark";
+      package = pkgs.papirus-icon-theme;
     };
   };
 
   # --- Qt Configuration ---
-  # Synchronizes Qt apps (VLC, qBittorrent) with GTK Adwaita-dark
-  qt = {
-    enable = true;
-    platformTheme.name = "adwaita"; 
-    style.name = "adwaita-dark";
-  };
+  # Comente tudo aqui, pois o Stylix configura o Qt5/Qt6 (kvantum/qtct) sozinho:
+  # qt = {
+  #   enable = true;
+  #   platformTheme.name = "adwaita"; 
+  #   style.name = "adwaita-dark";
+  # };
 }

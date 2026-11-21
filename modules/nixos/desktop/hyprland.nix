@@ -6,11 +6,6 @@
 
 {
   # --- Compositor ---
+  # Enable Hyprland at the system level (sets up PAM, Wayland sessions, and security wrappers)
   programs.hyprland.enable = true;
-
-  # --- XDG Desktop Portal ---
-  xdg.portal = {
-    enable = true;
-    extraPortals = [ pkgs.xdg-desktop-portal-hyprland ];
-  };
 }

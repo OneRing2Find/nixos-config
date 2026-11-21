@@ -13,8 +13,8 @@
     mouse = true;
     keyMode = "vi";
     clock24 = true;
-    escapeTime = 500;
-    terminal = "screen-256color";
+    escapeTime = 10;
+    terminal = "tmux-256color";
     baseIndex = 0;
     historyLimit = 2000;
 
@@ -27,7 +27,7 @@
 
     # --- Appearance / Status Bar ---
     extraConfig = ''
-        set -g status-style bg='#1e1e2e',fg='#cdd6f4'
+        # set -g status-style bg='#1e1e2e',fg='#cdd6f4'
     '';
   };
 }

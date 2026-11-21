@@ -11,7 +11,7 @@
     settings = {
       user = {
         name = "OneRing2Find";
-        email = "onering2find@proton.me"; # Confira se não faltou o @ aqui
+        email = "onering2find@proton.me";
       };
       init.defaultBranch = "main";
       pull.rebase = true;
