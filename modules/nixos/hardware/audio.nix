@@ -19,7 +19,6 @@
 
     # Compatibility layers for PulseAudio and JACK applications
     pulse.enable = true;
-    jack.enable = true;
 
     # --- Power Management ---
     # Prevent WirePlumber from suspending audio outputs on idle (avoids audio pop/delay)

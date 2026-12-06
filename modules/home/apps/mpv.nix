@@ -6,7 +6,7 @@
     config = {
       profile = "gpu-hq";
       vo = "gpu-next";
-      hwdec = "no";
+      hwdec = "auto";
     };
   };
 }

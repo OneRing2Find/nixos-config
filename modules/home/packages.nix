@@ -61,6 +61,9 @@
     pavucontrol             # PulseAudio/PipeWire graphical volume control
     cava                    # Cross-platform console-based audio visualizer
 
+
+    wireguard-tools
+
     # ==========================================================
     # SCREENSHOTS & GRAPHICS: Screen Capture, Diagnostics & 3D
     # ==========================================================
