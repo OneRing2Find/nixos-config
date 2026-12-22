@@ -19,6 +19,7 @@
     ./modules/nixos/core/locale.nix
     ./modules/nixos/core/networking.nix
     ./modules/nixos/core/services.nix
+    ./modules/nixos/core/sshd.nix
 
     # Nix Package Manager & Caches
     ./modules/nixos/nix/caches.nix

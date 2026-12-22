@@ -30,6 +30,7 @@
     webp-pixbuf-loader
     feh
     qbittorrent             # Feature-rich BitTorrent client
+    filezilla
 
     # ==========================================================
     # CLI TOOLS: Modern Command-Line Utilities & System Tools
@@ -73,6 +74,8 @@
     mesa-demos              # Collection of OpenGL/Mesa diagnostic tools (e.g., glxinfo)
     vulkan-tools            # Vulkan utilities and diagnostic tools (e.g., vulkaninfo)
     orca-slicer             # 3D printing slicer for FDM printers
+
+    prismlauncher
 
     # ==========================================================
     # LOOK & FEEL: Icons & System Sounds
