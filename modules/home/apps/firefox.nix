@@ -3,12 +3,12 @@
 {
   programs.firefox = {
     enable = true;
-    package = pkgs.firefox-esr;
+    package = pkgs.firefox; # <-- Mudado de firefox-esr para firefox normal
 
     # --- Policies & Telemetry ---
     policies = {
       DisableTelemetry = true;
-      DisableFirefoxStudies = true; # Desativa os estudos e melhorias enviadas remotamente
+      DisableFirefoxStudies = true;
       DisablePocket = true;
       DisableFirefoxAccounts = false;
       DontCheckDefaultBrowser = true;
@@ -21,7 +21,7 @@
       # --- Extensions ---
       ExtensionSettings = {
         "uBlock0@raymondhill.net" = {
-          install_url = "https://mozilla.org";
+          install_url = "https://mozilla.org"; # <-- Corrigido para baixar o .xpi direto
           installation_mode = "force_installed";
         };
       };
@@ -33,7 +33,6 @@
       name = "default";
       isDefault = true;
 
-      # Autoriza o Stylix a injetar a extensão de tema no perfil
       extensions.force = true;
 
       settings = {
@@ -66,6 +65,8 @@
         # --- Performance & Hardware Acceleration ---
         "gfx.webrender.all" = true;
         "media.ffmpeg.vaapi.enabled" = true;
+        # Descomente a linha abaixo apenas se o bug das letras voltar no Firefox normal:
+        # "gfx.webrender.software" = true;
       };
     };
   };
@@ -75,3 +76,4 @@
     colorTheme.enable = true;
   };
 }
+

@@ -19,6 +19,9 @@
       scrollback_pager = "nvim -c 'set local ft=terminal' -c 'normal G' -";
       wayland_enable_ime = true;
 
+      allow_remote_control = "socket-only";
+      listen_on = "unix:/tmp/kitty-{kitty_pid}";
+
 
       # --- Colors ---
       # foreground = "#dddddd";

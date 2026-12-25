@@ -20,6 +20,7 @@
     # GUI Applications
     ./modules/home/apps/firefox.nix
     ./modules/home/apps/mpv.nix
+    ./modules/home/apps/explorer.nix
     ./modules/home/apps/easyeffects/easyeffects.nix
     ./modules/home/apps/nixvim/default.nix
 

@@ -20,7 +20,7 @@
         # C/C++, Python, Nix, Configs, LaTeX
         clangd.enable = true;
         pyright.enable = true;
-        nil_ls.enable = true;
+        # nil_ls.enable = true;
         yamlls.enable = true;
         jsonls.enable = true;
         texlab.enable = true;

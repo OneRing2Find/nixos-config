@@ -1,99 +1,104 @@
 # ============================================================================
-# MODULE: Home Packages
-# DESCRIPTION: User-level CLI utilities, GUI apps, icons, and desktop tools.
+# MODULE: Home Packages (Prism Launcher configured for NixOS / Hyprland)
 # ============================================================================
-{ pkgs, ... }: {
+{ pkgs, ... }:
+let
+  prismlauncherWrapped = pkgs.prismlauncher.override {
+    additionalLibs = with pkgs; [
+      libGL
+      libGLU
+      vulkan-loader
+      glfw3-minecraft
+      wayland
+      libxkbcommon
+      libdecor
+      libX11
+      libXcursor
+      libXrandr
+      libXi
+      libXext
+      libXinerama
+      libXxf86vm
+      mesa
+    ];
+    jdks = with pkgs; [
+      jdk21
+      jdk25
+    ];
+  };
+in
+{
   home.packages = with pkgs; [
     # ==========================================================
     # CORE: Wayland / Hyprland Environment & Desktop Utilities
     # ==========================================================
-    ironbar                 # Customizable, modern Wayland status bar
-    anyrun                  # Wayland-native application launcher and runner
-    mako                    # Lightweight Wayland notification daemon
-    libnotify               # Desktop notification utility (notify-send)
-    wl-clipboard            # Wayland clipboard utilities (wl-copy, wl-paste)
+    ironbar
+    anyrun
+    mako
+    libnotify
+    wl-clipboard
     cliphist
-    waypaper                # GUI wallpaper setter for Wayland
-    mpvpaper                # Animated video wallpaper utility powered by mpv
-    keepassxc               # Cross-platform password manager
+    waypaper
+    mpvpaper
+    keepassxc
 
     # ==========================================================
-    # FILE MANAGER & STORAGE: File Management & Downloads
+    # FILE MANAGER & STORAGE
     # ==========================================================
-    nemo                    # Cinnamon's intuitive file manager
-    nemo-fileroller         # Archive manager integration for Nemo
-    dconf                   # Configuration storage system (required for Nemo settings)
-    glib                    # Core application building blocks (GSettings/GIO backend)
-    libsecret               # Library for storing and retrieving passwords/keyrings
-    file-roller             # Graphical archive manager
-    ffmpegthumbnailer       # Lightweight video thumbnailer for file managers
+    dconf
+    glib
+    libsecret
+    file-roller
+    ffmpegthumbnailer
     webp-pixbuf-loader
-    feh
-    qbittorrent             # Feature-rich BitTorrent client
-    filezilla
+    swayimg
+    qbittorrent
+    gvfs
 
     # ==========================================================
-    # CLI TOOLS: Modern Command-Line Utilities & System Tools
+    # CLI TOOLS
     # ==========================================================
-    eza                     # Modern, colorful replacement for 'ls'
-    ripgrep                 # Extremely fast line-oriented search tool (modern 'grep')
-    fd                      # Simple, fast, and user-friendly alternative to 'find'
-    bottom                  # Graphical process/system monitor for the terminal (modern 'htop')
-    dust                    # Intuitive disk usage analyzer (modern 'du')
-    nh                      # Yet another Nix CLI helper (friendly wrapper for Nix commands)
-    tree-sitter             # Incremental parsing system for programming tools
-    nmap                    # Network discovery and security auditing scanner
-    doggo                   # Modern command-line DNS client (modern 'dig')
+    nh
+    tree-sitter
+    nmap
 
     # ==========================================================
-    # ARCHIVE & COMPRESSION: CLI Compression Utilities
+    # ARCHIVE & COMPRESSION
     # ==========================================================
-    p7zip                   # 7-Zip file archiver
-    zip                     # Traditional ZIP archive creator
-    unrar                   # RAR archive extractor
-    ouch                    # Painless compression and decompression utility
-    pigz                    # Parallel implementation of gzip for multi-core compression
+    p7zip
+    zip
+    unrar
+    pigz
 
     # ==========================================================
-    # MEDIA & AUDIO: Playback, Download & Audio Control
+    # MEDIA & AUDIO
     # ==========================================================
-    yt-dlp                  # Feature-rich command-line audio/video downloader
-    cmus                    # Small, fast, and powerful console music player
-    pavucontrol             # PulseAudio/PipeWire graphical volume control
-    cava                    # Cross-platform console-based audio visualizer
-
-
-    wireguard-tools
+    yt-dlp
+    cmus
+    pavucontrol
+    cava
 
     # ==========================================================
-    # SCREENSHOTS & GRAPHICS: Screen Capture, Diagnostics & 3D
+    # SCREENSHOTS & GRAPHICS
     # ==========================================================
-    grim                    # Wayland screenshot utility
-    slurp                   # Interactive region selector for Wayland
-    swappy                  # Wayland-native screenshot editing tool
-    mesa-demos              # Collection of OpenGL/Mesa diagnostic tools (e.g., glxinfo)
-    vulkan-tools            # Vulkan utilities and diagnostic tools (e.g., vulkaninfo)
-    orca-slicer             # 3D printing slicer for FDM printers
+    grim
+    slurp
+    swappy
+    mesa-demos
+    vulkan-tools
+    orca-slicer
+    prismlauncherWrapped
 
-    prismlauncher
+    # ==========================================================
+    # LOOK & FEEL
+    # ==========================================================
+    papirus-icon-theme
+    adwaita-icon-theme
+    sound-theme-freedesktop
 
-    # ==========================================================
-    # LOOK & FEEL: Icons & System Sounds
-    # ==========================================================
-    papirus-icon-theme      # Modern, comprehensive SVG icon theme
-    adwaita-icon-theme      # Standard GNOME fallback icon theme
-    sound-theme-freedesktop # Standard freedesktop system sounds (e.g., camera shutter)
+    coreutils
+    btop
+    rclone
+    gvfs
   ];
-
-  # ==========================================================================
-  # MANAGED ELSEWHERE (Do not duplicate here)
-  # ==========================================================================
-  # - kitty                      -> modules/home/terminal/kitty.nix (programs.kitty.enable)
-  # - zoxide                     -> modules/home/terminal/zsh/plugins.nix (programs.zoxide.enable)
-  # - fastfetch                  -> modules/home/terminal/zsh/fastfetch.nix (programs.fastfetch.enable)
-  # - rclone                     -> modules/home/terminal/rclone.nix (used directly by systemd user services)
-  # - easyeffects                -> modules/home/apps/easyeffects/easyeffects.nix (services.easyeffects.enable)
-  # - gvfs                       -> modules/nixos/core/services.nix (services.gvfs.enable)
-  # - nerd-fonts.jetbrains-mono  -> modules/nixos/desktop/theme.nix (stylix.fonts.monospace)
-  # - mesa / VA-API drivers      -> modules/nixos/hardware/amdgpu.nix (hardware.graphics.enable)
 }

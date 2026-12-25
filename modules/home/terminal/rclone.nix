@@ -27,7 +27,7 @@
     };
 
     # --- Home Server Mount (SMB) ---
-    rclone-smb-server = {
+   /* rclone-smb-server = {
       Unit = {
         Description = "Mount Home Server via SMB";
         After = [ "network-online.target" ];
@@ -48,6 +48,6 @@
         Restart = "on-failure";
         RestartSec = "10";
       };
-    };
+    }; */
   };
 }
